@@ -123,8 +123,8 @@ Item {
         Loader {
             id: flickableLoader
 
-            active: false
-            asynchronous: true
+            active: true
+            asynchronous: false
             opacity: status == Loader.Ready ? 1 : 0
             visible: opacity > 0
             anchors.fill: parent

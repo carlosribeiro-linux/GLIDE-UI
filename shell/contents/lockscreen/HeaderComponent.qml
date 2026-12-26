@@ -75,8 +75,8 @@ Item {
     // Status bar
     Loader {
         id: statusBarLoader
-        active: false
-        asynchronous: true
+        active: true
+        asynchronous: false
         visible: status == Loader.Ready
 
         anchors.top: parent.top
@@ -123,8 +123,8 @@ Item {
     // Dynamically load on swipe-down to avoid having to load at start
     Loader {
         id: actionDrawerLoader
-        active: false
-        asynchronous: true
+        active: true
+        asynchronous: false
         visible: status == Loader.Ready
 
         anchors.fill: parent
