@@ -14,7 +14,7 @@ QS.QuickSetting {
     icon: "redshift-status-on"
     enabled: NightColor.NightColorUtil.enabled
     status: ""
-    settingsCommand: "plasma-open-settings kcm_nightcolor"
+    settingsCommand: "plasma-open-settings kcm_nightlight"
 
     function toggle() {
         NightColor.NightColorUtil.enabled = !enabled;
