@@ -5,7 +5,6 @@
 
 import QtQuick
 import QtQuick.Layouts
-import Qt5Compat.GraphicalEffects
 
 import org.kde.kirigami 2.20 as Kirigami
 import org.kde.plasma.core as PlasmaCore
@@ -237,11 +236,15 @@ Item {
                         id: thumbSource
                         wId: delegate.window.internalId
                         anchors.fill: parent
+                    }
 
-                        layer.enabled: true
-                        layer.effect: ColorOverlay {
-                            color: Qt.rgba(0, 0, 0, delegate.darken)
-                        }
+                    // darken with a plain rectangle: an effect needs an extra layer for each task,
+                    // and doesn't draw anything with software rendering
+                    Rectangle {
+                        anchors.fill: parent
+                        color: "black"
+                        opacity: delegate.darken
+                        visible: opacity > 0
                     }
                 }
             }
