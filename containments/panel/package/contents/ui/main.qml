@@ -56,6 +56,27 @@ ContainmentItem {
         }
     }
 
+    // z3s: keep the drawer's status bar clear of the curved edges as well. The drawer is compiled
+    // into the mobileshell plugin, so set the padding of the container that holds its status bar.
+    function insetDrawerStatusBar(actionDrawer) {
+        for (const child of actionDrawer.children) {
+            const statusBar = child.statusBar;
+            if (!statusBar) {
+                continue;
+            }
+            const applyInset = () => {
+                const holder = statusBar.parent?.parent;
+                if (holder?.leftPadding !== undefined) {
+                    holder.leftPadding = Kirigami.Units.gridUnit;
+                    holder.rightPadding = Kirigami.Units.gridUnit;
+                }
+            };
+            // the status bar moves to another container when the drawer switches between portrait and landscape
+            statusBar.parentChanged.connect(applyInset);
+            applyInset();
+        }
+    }
+
     // update the touch area when hidden to minimize the space the panel takes for touch input
     function updateTouchArea() {
         const hiddenTouchAreaThickness = Kirigami.Units.gridUnit;
@@ -150,6 +171,9 @@ ContainmentItem {
         MobileShell.StatusBar {
             id: topPanel
             anchors.fill: parent
+            // z3s: keep the content clear of the curved edges and rounded corners
+            anchors.leftMargin: Kirigami.Units.gridUnit
+            anchors.rightMargin: Kirigami.Units.gridUnit
 
             showDropShadow: !root.showingApp
             backgroundColor: statusPanel.state != "default" ? Qt.rgba(Kirigami.Theme.backgroundColor.r, Kirigami.Theme.backgroundColor.g, Kirigami.Theme.backgroundColor.b, 0.95) : "transparent"
@@ -250,6 +274,7 @@ ContainmentItem {
     // swipe-down drawer component
     MobileShell.ActionDrawerWindow {
         id: drawer
+        Component.onCompleted: root.insetDrawerStatusBar(actionDrawer)
 
         actionDrawer.notificationSettings: NotificationManager.Settings {}
         actionDrawer.notificationModel: NotificationManager.Notifications {

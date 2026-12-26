@@ -20,9 +20,30 @@ Item {
 
     property var notificationsModel: []
 
-    readonly property bool actionDrawerVisible: swipeArea.actionDrawer.intendedToBeVisible
+    readonly property bool actionDrawerVisible: swipeArea.actionDrawer?.intendedToBeVisible ?? false
 
     signal passwordRequested()
+
+    // z3s: keep the drawer's status bar clear of the curved edges as well. The drawer is compiled
+    // into the mobileshell plugin, so set the padding of the container that holds its status bar.
+    function insetDrawerStatusBar(actionDrawer) {
+        for (const child of actionDrawer.children) {
+            const statusBar = child.statusBar;
+            if (!statusBar) {
+                continue;
+            }
+            const applyInset = () => {
+                const holder = statusBar.parent?.parent;
+                if (holder?.leftPadding !== undefined) {
+                    holder.leftPadding = Kirigami.Units.gridUnit;
+                    holder.rightPadding = Kirigami.Units.gridUnit;
+                }
+            };
+            // the status bar moves to another container when the drawer switches between portrait and landscape
+            statusBar.parentChanged.connect(applyInset);
+            applyInset();
+        }
+    }
 
     // The status bar and quicksettings take a while to load, don't pause initial lockscreen loading for it
     Timer {
@@ -41,7 +62,7 @@ Item {
         anchors.top: parent.top
         anchors.right: parent.right
         anchors.topMargin: Kirigami.Units.smallSpacing
-        anchors.rightMargin: Kirigami.Units.smallSpacing
+        anchors.rightMargin: Kirigami.Units.smallSpacing + Kirigami.Units.gridUnit
         visible: statusBarLoader.status != Loader.Ready
 
         implicitHeight: root.statusBarHeight
@@ -61,6 +82,9 @@ Item {
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
+        // z3s: keep the content clear of the curved edges and rounded corners
+        anchors.leftMargin: Kirigami.Units.gridUnit
+        anchors.rightMargin: Kirigami.Units.gridUnit
 
         height: root.statusBarHeight
 
@@ -89,7 +113,11 @@ Item {
         id: swipeArea
         actionDrawer: actionDrawerLoader.item ? actionDrawerLoader.item.actionDrawer : null
 
-        anchors.fill: statusBarLoader
+        // full width, not inset with the status bar
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: root.statusBarHeight
     }
 
     // Dynamically load on swipe-down to avoid having to load at start
@@ -110,6 +138,7 @@ Item {
                 anchors.fill: parent
 
                 visible: offset !== 0
+                Component.onCompleted: root.insetDrawerStatusBar(drawer)
                 restrictedPermissions: true
 
                 notificationSettings: NotificationManager.Settings {}
