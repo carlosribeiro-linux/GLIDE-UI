@@ -12,8 +12,14 @@ import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
 pragma Singleton
 
 QtObject {
-    readonly property real topPanelHeight: Math.round(Kirigami.Units.gridUnit * ShellSettings.Settings.statusBarScaleFactor / 2) * 2 + Kirigami.Units.smallSpacing
-    readonly property real navigationPanelThickness: ShellSettings.Settings.navigationPanelEnabled ? Kirigami.Units.gridUnit * 2 : 0
+    // z3s: the camera hole is centered about 20px below the top edge and ends at about 33px (at scale 3).
+    // The top panel has to contain it, and has its center at the same height.
+    readonly property real displayCutoutHeight: 40
+
+    // height that the top panel needs for its content, without the camera hole
+    readonly property real topPanelContentHeight: Math.round(Kirigami.Units.gridUnit * ShellSettings.Settings.statusBarScaleFactor / 2) * 2 + Kirigami.Units.smallSpacing
+    readonly property real topPanelHeight: Math.max(topPanelContentHeight, displayCutoutHeight)
+    readonly property real navigationPanelThickness: ShellSettings.Settings.navigationPanelEnabled ? Kirigami.Units.gridUnit * 2.5 : 0
 
     function navigationPanelOnSide(screenWidth: real, screenHeight: real): bool {
         // TODO: we have this disabled for now, we might consider just removing this feature entirely due to it causing several issues:

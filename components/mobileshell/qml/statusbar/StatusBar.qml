@@ -104,6 +104,8 @@ Item {
             RowLayout {
                 id: mainRow
                 readonly property real rowHeight: MobileShell.Constants.topPanelHeight - Kirigami.Units.smallSpacing * 2
+                // the panel can be taller than its content to contain a camera hole, don't scale the icons with it
+                readonly property real indicatorHeight: MobileShell.Constants.topPanelContentHeight - Kirigami.Units.smallSpacing * 2
 
                 Layout.fillWidth: true
                 Layout.preferredHeight: rowHeight
@@ -119,7 +121,7 @@ Item {
                 }
 
                 MobileShell.SignalStrengthIndicator {
-                    Layout.fillHeight: true
+                    Layout.preferredHeight: mainRow.indicatorHeight
                     showLabel: true
                     visible: !root.showTime
                     textPixelSize: root.textPixelSize
@@ -136,6 +138,7 @@ Item {
                     model: root.statusNotifierSource
 
                     delegate: TaskWidget {
+                        width: mainRow.indicatorHeight
                         Layout.leftMargin: root.elementSpacing
                     }
                 }
@@ -145,7 +148,7 @@ Item {
                 RowLayout {
                     id: indicators
                     Layout.leftMargin: Kirigami.Units.smallSpacing // applets have different spacing needs
-                    Layout.maximumHeight: mainRow.rowHeight
+                    Layout.maximumHeight: mainRow.indicatorHeight
 
                     spacing: root.elementSpacing
 
@@ -153,26 +156,26 @@ Item {
                         showLabel: false
                         visible: root.showTime
                         internetIndicator: internetIndicatorItem
-                        implicitHeight: mainRow.rowHeight
+                        implicitHeight: mainRow.indicatorHeight
                         Layout.preferredWidth: height
                     }
                     MobileShell.BluetoothIndicator {
-                        implicitHeight: mainRow.rowHeight
+                        implicitHeight: mainRow.indicatorHeight
                         Layout.preferredWidth: height
                     }
                     MobileShell.InternetIndicator {
                         id: internetIndicatorItem
-                        implicitHeight: mainRow.rowHeight
+                        implicitHeight: mainRow.indicatorHeight
                         Layout.preferredWidth: height
                     }
                     MobileShell.VolumeIndicator {
-                        implicitHeight: mainRow.rowHeight
+                        implicitHeight: mainRow.indicatorHeight
                         Layout.preferredWidth: height
                     }
                     MobileShell.BatteryIndicator {
                         spacing: root.elementSpacing
                         textPixelSize: root.textPixelSize
-                        implicitHeight: mainRow.rowHeight
+                        implicitHeight: mainRow.indicatorHeight
                         Layout.preferredWidth: height
                     }
                 }
