@@ -113,11 +113,10 @@ Item {
         id: swipeArea
         actionDrawer: actionDrawerLoader.item ? actionDrawerLoader.item.actionDrawer : null
 
+        anchors.fill: statusBarLoader
         // full width, not inset with the status bar
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        height: root.statusBarHeight
+        anchors.leftMargin: -Kirigami.Units.gridUnit
+        anchors.rightMargin: -Kirigami.Units.gridUnit
     }
 
     // Dynamically load on swipe-down to avoid having to load at start
