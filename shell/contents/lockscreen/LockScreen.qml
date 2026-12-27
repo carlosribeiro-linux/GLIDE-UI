@@ -91,6 +91,21 @@ Item {
         }
     }
 
+    // short animation when a charger is connected
+    Connections {
+        target: MobileShell.BatteryInfo
+        function onChargerConnected() {
+            chargingAnimation.start();
+        }
+    }
+
+    MobileShell.ChargingAnimation {
+        id: chargingAnimation
+        z: 1
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: Math.round((parent.height - height) / 2)
+    }
+
     Item {
         id: lockscreenContainer
         anchors.fill: parent

@@ -241,6 +241,44 @@ ContainmentItem {
         }
     }
 
+    // short animation when a charger is connected, the lock screen has its own
+    Connections {
+        target: MobileShell.BatteryInfo
+        function onChargerConnected() {
+            chargingWindow.active = true;
+        }
+    }
+
+    Loader {
+        id: chargingWindow
+        active: false
+
+        sourceComponent: Window {
+            id: window
+            LayerShell.Window.scope: "overlay"
+            LayerShell.Window.anchors: LayerShell.Window.AnchorTop
+            LayerShell.Window.layer: LayerShell.Window.LayerOverlay
+            LayerShell.Window.exclusionZone: -1
+            LayerShell.Window.margins.top: Math.round(Screen.height * 0.25)
+            LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
+
+            width: animation.implicitWidth
+            height: animation.implicitHeight
+            color: "transparent"
+            visible: true
+
+            // let touches through to the app below
+            Component.onCompleted: MobileShell.ShellUtil.setInputTransparent(window, true)
+
+            MobileShell.ChargingAnimation {
+                id: animation
+                anchors.fill: parent
+                onFinished: chargingWindow.active = false
+                Component.onCompleted: start()
+            }
+        }
+    }
+
     // swiping area for swipe-down drawer
     MobileShell.ActionDrawerOpenSurface {
         id: swipeArea

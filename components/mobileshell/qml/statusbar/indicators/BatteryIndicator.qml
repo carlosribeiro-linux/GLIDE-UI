@@ -52,7 +52,7 @@ RowLayout {
 
                 hasBattery: PluggedIn
                 percent: Percent
-                pluggedIn: ChargeState === BatteryControlModel.Charging
+                pluggedIn: ChargeState === BatteryControlModel.Charging || MobileShell.BatteryInfo.recentlyPluggedIn
             }
 
             PlasmaComponents.Label {
