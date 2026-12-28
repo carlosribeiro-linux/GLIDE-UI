@@ -134,6 +134,40 @@ ContainmentItem {
 
     Component.onCompleted: setWindowProperties();
 
+    // z3s: KWin 6.3 slides the keyboard in and out across this panel, but only repaints the keyboard's
+    // final place. A buffer that was drawn completely during the slide then keeps a piece of the keyboard
+    // here, which flickers. Drawing the panel again after the slide clears it. KWin 6.6 no longer needs this.
+    Connections {
+        target: Keyboards.KWinVirtualKeyboard
+
+        function onVisibleChanged() {
+            cleanUpTimer.begin();
+        }
+        function onActiveChanged() {
+            cleanUpTimer.begin();
+        }
+    }
+
+    Timer {
+        id: cleanUpTimer
+        property int left: 0
+        interval: 200
+        repeat: true
+
+        function begin() {
+            left = 20;
+            restart();
+        }
+
+        onTriggered: {
+            root.panel?.update();
+            left -= 1;
+            if (left <= 0) {
+                stop();
+            }
+        }
+    }
+
     // only opaque if there are no maximized windows on this screen
     readonly property bool showingStartupFeedback: MobileShellState.ShellDBusObject.startupFeedbackModel.activeWindowIsStartupFeedback && windowMaximizedTracker.windowCount === 1
     readonly property bool opaqueBar: (windowMaximizedTracker.showingWindow || isCurrentWindowFullscreen) && !showingStartupFeedback
