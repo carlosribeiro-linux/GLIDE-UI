@@ -12,9 +12,10 @@ import org.kde.plasma.private.mobileshell.shellsettingsplugin as ShellSettings
 pragma Singleton
 
 QtObject {
-    // z3s: the camera hole is centered about 20px below the top edge and ends at about 33px (at scale 3).
+    // z3s: the camera hole is centered about 17px below the top edge and ends at about 28px
+    // (1080x2400 at scale 2.625; 20px and 33px at scale 2.25).
     // The top panel has to contain it, and has its center at the same height.
-    readonly property real displayCutoutHeight: 40
+    readonly property real displayCutoutHeight: 36
 
     // height that the top panel needs for its content, without the camera hole
     readonly property real topPanelContentHeight: Math.round(Kirigami.Units.gridUnit * ShellSettings.Settings.statusBarScaleFactor / 2) * 2 + Kirigami.Units.smallSpacing

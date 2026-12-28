@@ -18,38 +18,25 @@ import org.kde.plasma.components 3.0 as PlasmaComponents
 QuickSettingsDelegate {
     id: root
 
-    padding: Kirigami.Units.smallSpacing * 3
+    topPadding: Kirigami.Units.smallSpacing
+    bottomPadding: Kirigami.Units.smallSpacing
+    leftPadding: Kirigami.Units.gridUnit
+    rightPadding: Kirigami.Units.gridUnit * 0.75
     iconItem: icon
 
     // scale animation on press
     zoomScale: (ShellSettings.Settings.animationsEnabled && mouseArea.pressed) ? 0.9 : 1
 
-    background: Item {
-        // very simple shadow for performance
-        Rectangle {
-            anchors.top: parent.top
-            anchors.topMargin: 1
-            anchors.left: parent.left
-            anchors.right: parent.right
-            height: parent.height
-
-            radius: Kirigami.Units.gridUnit
-            color: Qt.rgba(0, 0, 0, 0.075)
-        }
-
-        // background color
-        Rectangle {
-            anchors.fill: parent
-            radius: Kirigami.Units.gridUnit
-            border.width: 0
-            color: {
-                if (root.enabled) {
-                    return mouseArea.pressed ? root.enabledButtonPressedColor : root.enabledButtonColor
-                } else {
-                    return mouseArea.pressed ? root.disabledButtonPressedColor : root.disabledButtonColor
-                }
+    background: Rectangle {
+        radius: height / 2
+        color: {
+            if (root.enabled) {
+                return mouseArea.pressed ? root.enabledButtonPressedColor : root.enabledButtonColor
+            } else {
+                return mouseArea.pressed ? root.disabledButtonPressedColor : root.disabledButtonColor
             }
         }
+        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
     }
 
     MobileShell.HapticsEffect {
@@ -68,38 +55,42 @@ QuickSettingsDelegate {
 
         cursorShape: Qt.PointingHandCursor
 
-        Kirigami.Icon {
-            id: icon
-            anchors.top: parent.top
-            anchors.left: parent.left
-            implicitWidth: Kirigami.Units.iconSizes.small
-            implicitHeight: width
-            source: root.icon
-        }
+        RowLayout {
+            anchors.fill: parent
+            spacing: Kirigami.Units.largeSpacing
 
-        ColumnLayout {
-            id: column
-            spacing: Kirigami.Units.smallSpacing
-            anchors.right: parent.right
-            anchors.left: parent.left
-            anchors.bottom: parent.bottom
-
-            MobileShell.MarqueeLabel {
-                Layout.fillWidth: true
-                inputText: root.text
-                font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.75 // TODO base height off of size of delegate
-                font.weight: Font.Bold
+            Kirigami.Icon {
+                id: icon
+                implicitWidth: Kirigami.Units.iconSizes.smallMedium
+                implicitHeight: width
+                source: root.icon
+                isMask: root.enabled
+                color: root.contentColor
             }
 
-            MobileShell.MarqueeLabel {
-                // if no status is given, just use On/Off
-                inputText: root.status ? root.status : (root.enabled ? i18n("On") : i18n("Off"))
-                opacity: 0.6
-
+            ColumnLayout {
+                spacing: 0
                 Layout.fillWidth: true
-                font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.75
+                Layout.alignment: Qt.AlignVCenter
+
+                MobileShell.MarqueeLabel {
+                    Layout.fillWidth: true
+                    inputText: root.text
+                    color: root.contentColor
+                    font.pointSize: Kirigami.Theme.defaultFont.pointSize
+                    font.weight: Font.DemiBold
+                }
+
+                MobileShell.MarqueeLabel {
+                    // if no status is given, just use On/Off
+                    inputText: root.status ? root.status : (root.enabled ? i18n("On") : i18n("Off"))
+                    color: root.contentColor
+                    opacity: root.enabled ? 0.9 : 0.75
+
+                    Layout.fillWidth: true
+                    font.pointSize: Kirigami.Theme.defaultFont.pointSize * 0.85
+                }
             }
         }
     }
 }
-

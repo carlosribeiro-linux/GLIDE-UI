@@ -26,15 +26,15 @@ Item {
 
     required property QS.QuickSettingsModel quickSettingsModel
 
-    readonly property real columns: Math.round(Math.min(6, Math.max(3, width / intendedColumnWidth)))
+    readonly property real columns: Math.round(Math.min(4, Math.max(2, Math.floor(width / intendedColumnWidth))))
     readonly property real columnWidth: Math.floor(width / columns)
     readonly property int minimizedColumns: Math.round(Math.min(8, Math.max(5, width / intendedMinimizedColumnWidth)))
     readonly property real minimizedColumnWidth: Math.floor(width / minimizedColumns)
 
-    readonly property real rowHeight: columnWidth * 0.7
+    readonly property real rowHeight: Kirigami.Units.gridUnit * 3.75
     readonly property real fullHeight: fullView.implicitHeight
 
-    readonly property real intendedColumnWidth: Kirigami.Units.gridUnit * 7
+    readonly property real intendedColumnWidth: Kirigami.Units.gridUnit * 9
     readonly property real intendedMinimizedColumnWidth: Kirigami.Units.gridUnit * 4 + Kirigami.Units.smallSpacing
     readonly property real minimizedRowHeight: Kirigami.Units.gridUnit * 4 + Kirigami.Units.smallSpacing
 
@@ -188,6 +188,7 @@ Item {
         // Brightness slider
         BrightnessItem {
             id: brightnessItem
+            Layout.topMargin: Kirigami.Units.smallSpacing
             Layout.bottomMargin: Kirigami.Units.smallSpacing * 2
             Layout.leftMargin: Kirigami.Units.smallSpacing
             Layout.rightMargin: Kirigami.Units.smallSpacing

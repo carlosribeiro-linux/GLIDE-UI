@@ -53,13 +53,14 @@ MobileShell.BaseItem {
 
     // we need extra padding if the background side border is enabled
     topPadding: Kirigami.Units.smallSpacing
-    leftPadding: Kirigami.Units.smallSpacing
-    rightPadding: Kirigami.Units.smallSpacing
+    leftPadding: Kirigami.Units.smallSpacing * 2
+    rightPadding: Kirigami.Units.smallSpacing * 2
     bottomPadding: Kirigami.Units.smallSpacing * 4
 
-    background: KSvg.FrameSvgItem {
-        enabledBorders: KSvg.FrameSvgItem.BottomBorder
-        imagePath: "widgets/background"
+    background: Rectangle {
+        color: Kirigami.Theme.backgroundColor
+        bottomLeftRadius: Kirigami.Units.gridUnit * 1.6
+        bottomRightRadius: bottomLeftRadius
         opacity: brightnessPressedValue
     }
 

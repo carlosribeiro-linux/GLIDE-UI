@@ -34,12 +34,12 @@ MobileShell.BaseItem {
     // set by children
     property var iconItem
 
-    readonly property color enabledButtonBorderColor: Qt.darker(Kirigami.Theme.highlightColor, 1.25)
-    readonly property color disabledButtonBorderColor: Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.textColor, Kirigami.Theme.backgroundColor, 0.75)
-    readonly property color enabledButtonColor: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.highlightColor, 0.5)
-    readonly property color enabledButtonPressedColor: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.highlightColor, 0.65)
-    readonly property color disabledButtonColor: Kirigami.Theme.backgroundColor
-    readonly property color disabledButtonPressedColor: Qt.darker(disabledButtonColor, 1.1)
+    // switched-on tiles are filled with the accent color, the others stand out a little from the panel
+    readonly property color enabledButtonColor: Kirigami.Theme.highlightColor
+    readonly property color enabledButtonPressedColor: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.highlightColor, Kirigami.Theme.backgroundColor, 0.25)
+    readonly property color disabledButtonColor: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.09)
+    readonly property color disabledButtonPressedColor: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.18)
+    readonly property color contentColor: enabled ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
 
     // scale animation on press
     property real zoomScale: 1

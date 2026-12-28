@@ -33,7 +33,9 @@ MobileShell.GridView {
     leftMargin: horizontalMargin
     rightMargin: horizontalMargin
 
-    cellWidth: effectiveContentWidth / Math.min(Math.floor(effectiveContentWidth / (folio.FolioSettings.delegateIconSize + Kirigami.Units.largeSpacing * 3.5)), 8)
+    // held upright: as many apps in a row as on the home screen (a setting, 4 unless changed)
+    readonly property bool portrait: folio.HomeScreenState.viewHeight >= folio.HomeScreenState.viewWidth
+    cellWidth: effectiveContentWidth / (portrait ? folio.FolioSettings.homeScreenColumns : Math.min(Math.floor(effectiveContentWidth / (folio.FolioSettings.delegateIconSize + Kirigami.Units.largeSpacing * 3.5)), 8))
     cellHeight: cellWidth + reservedSpaceForLabel
 
     boundsBehavior: Flickable.DragAndOvershootBounds

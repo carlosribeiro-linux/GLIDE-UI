@@ -23,32 +23,16 @@ QuickSettingsDelegate {
     // scale animation on press
     zoomScale: (ShellSettings.Settings.animationsEnabled && mouseArea.pressed) ? 0.9 : 1
 
-    background: Item {
-        // very simple shadow for performance
-        Rectangle {
-            anchors.top: parent.top
-            anchors.topMargin: 1
-            anchors.left: parent.left
-            anchors.right: parent.right
-            height: parent.height
-
-            radius: height / 2
-            color: Qt.rgba(0, 0, 0, 0.075)
-        }
-
-        // background
-        Rectangle {
-            anchors.fill: parent
-            radius: height / 2
-            border.width: 0
-            color: {
-                if (root.enabled) {
-                    return mouseArea.pressed ? root.enabledButtonPressedColor : root.enabledButtonColor
-                } else {
-                    return mouseArea.pressed ? root.disabledButtonPressedColor : root.disabledButtonColor
-                }
+    background: Rectangle {
+        radius: height / 2
+        color: {
+            if (root.enabled) {
+                return mouseArea.pressed ? root.enabledButtonPressedColor : root.enabledButtonColor
+            } else {
+                return mouseArea.pressed ? root.disabledButtonPressedColor : root.disabledButtonColor
             }
         }
+        Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
     }
 
     MobileShell.HapticsEffect {
@@ -70,9 +54,11 @@ QuickSettingsDelegate {
         Kirigami.Icon {
             id: icon
             anchors.centerIn: parent
-            implicitWidth: Kirigami.Units.iconSizes.smallMedium
+            implicitWidth: Math.round(Kirigami.Units.gridUnit * 1.4)
             implicitHeight: width
             source: root.icon
+            isMask: root.enabled
+            color: root.contentColor
         }
     }
 }

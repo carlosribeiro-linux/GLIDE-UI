@@ -16,7 +16,7 @@ import org.kde.plasma.private.mobileshell.screenbrightnessplugin as ScreenBright
 
 Item {
     id: root
-    implicitHeight: brightnessRow.implicitHeight
+    implicitHeight: Kirigami.Units.gridUnit * 2.5
     visible: screenBrightness.brightnessAvailable
 
     property double brightnessPressedValue: 1
@@ -31,76 +31,71 @@ Item {
         id: screenBrightness
     }
 
-    Rectangle {
+    PC3.Slider {
+        id: brightnessSlider
         anchors.fill: parent
-        anchors.leftMargin: -Kirigami.Units.smallSpacing
-        anchors.rightMargin: -Kirigami.Units.smallSpacing
-        anchors.topMargin: -Kirigami.Units.smallSpacing * 2
-        anchors.bottomMargin: -Kirigami.Units.smallSpacing * 2
+        padding: 0
 
-        color: Kirigami.Theme.backgroundColor
-        radius: height / 2
-    }
+        // one thick bar, with the symbol inside its filled part
+        background: Rectangle {
+            radius: height / 2
+            color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.09)
 
-    RowLayout {
-        id: brightnessRow
-        spacing: Kirigami.Units.smallSpacing * 2
+            Rectangle {
+                width: parent.height + brightnessSlider.visualPosition * (parent.width - parent.height)
+                height: parent.height
+                radius: height / 2
+                color: Kirigami.Theme.highlightColor
 
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.top: parent.top
-
-        Kirigami.Icon {
-            Layout.alignment: Qt.AlignVCenter
-            Layout.leftMargin: Kirigami.Units.smallSpacing
-            Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
-            Layout.preferredHeight: width
-            source: "low-brightness"
+                Kirigami.Icon {
+                    anchors.right: parent.right
+                    anchors.rightMargin: (parent.height - width) / 2
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Kirigami.Units.iconSizes.smallMedium
+                    height: width
+                    source: "high-brightness"
+                    isMask: true
+                    color: Kirigami.Theme.highlightedTextColor
+                }
+            }
+        }
+        handle: Item {
+            x: brightnessSlider.visualPosition * (brightnessSlider.width - width)
+            width: brightnessSlider.height
+            height: width
         }
 
-        PC3.Slider {
-            id: brightnessSlider
-            Layout.fillWidth: true
-            from: 1
-            to: screenBrightness.maxBrightness
-            value: screenBrightness.brightness
-            onMoved: screenBrightness.brightness = value;
+        from: 1
+        to: screenBrightness.maxBrightness
+        value: screenBrightness.brightness
+        onMoved: screenBrightness.brightness = value;
 
-            onPressedChanged: {
-                if (pressed) {
-                    brightnessPressedTimer.restart();
-                } else{
-                    brightnessPressedTimer.stop();
-                    brightnessPressedValue = 1;
-                }
-            }
-
-            Timer {
-                id: brightnessPressedTimer
-                interval: 200
-                repeat: false
-                onTriggered: {
-                    if (brightnessSlider.pressed) {
-                        brightnessPressedValue = 0;
-                    }
-                }
-            }
-
-            // HACK: for some reason, the slider initial value doesn't set without being done after the component completes loading
-            Timer {
-                interval: 0
-                running: true
-                repeat: false
-                onTriggered: brightnessSlider.value = Qt.binding(() => screenBrightness.brightness)
+        onPressedChanged: {
+            if (pressed) {
+                brightnessPressedTimer.restart();
+            } else{
+                brightnessPressedTimer.stop();
+                brightnessPressedValue = 1;
             }
         }
 
-        Kirigami.Icon {
-            Layout.alignment: Qt.AlignVCenter
-            Layout.rightMargin: Kirigami.Units.smallSpacing
-            Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
-            Layout.preferredHeight: width
-            source: "high-brightness"
+        Timer {
+            id: brightnessPressedTimer
+            interval: 200
+            repeat: false
+            onTriggered: {
+                if (brightnessSlider.pressed) {
+                    brightnessPressedValue = 0;
+                }
+            }
+        }
+
+        // HACK: for some reason, the slider initial value doesn't set without being done after the component completes loading
+        Timer {
+            interval: 0
+            running: true
+            repeat: false
+            onTriggered: brightnessSlider.value = Qt.binding(() => screenBrightness.brightness)
         }
     }
 }
