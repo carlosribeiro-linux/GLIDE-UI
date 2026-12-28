@@ -47,13 +47,13 @@ Controls.Control {
             let darkerBackgroundColor = Qt.darker(Kirigami.Theme.backgroundColor, 1.3);
             return Qt.rgba(darkerBackgroundColor.r, darkerBackgroundColor.g, darkerBackgroundColor.b, 0.5)
         }
-        radius: Kirigami.Units.cornerRadius
+        radius: Kirigami.Units.gridUnit
     }
 
     Rectangle {
         anchors.fill: parent
         color: Qt.lighter(Kirigami.Theme.backgroundColor, 1.5)
         opacity: 0.85
-        radius: Kirigami.Units.cornerRadius
+        radius: Kirigami.Units.gridUnit
     }
 }

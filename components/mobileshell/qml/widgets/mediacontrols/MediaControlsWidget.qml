@@ -86,7 +86,7 @@ Item {
             let darkerBackgroundColor = Qt.darker(Kirigami.Theme.backgroundColor, 1.3);
             return Qt.rgba(darkerBackgroundColor.r, darkerBackgroundColor.g, darkerBackgroundColor.b, 0.3)
         }
-        radius: Kirigami.Units.cornerRadius
+        radius: Kirigami.Units.gridUnit
     }
 
     // list of app media widgets

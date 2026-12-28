@@ -58,7 +58,7 @@ AbstractDelegate {
         // Background for folder creation animation
         Rectangle {
             id: rect
-            radius: Kirigami.Units.cornerRadius
+            radius: Kirigami.Units.gridUnit
             color: Qt.rgba(255, 255, 255, 0.3)
             anchors.fill: parent
 

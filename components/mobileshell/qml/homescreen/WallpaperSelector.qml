@@ -60,7 +60,7 @@ Controls.Drawer {
             bottomPadding: padding
 
             background: Rectangle {
-                radius: Kirigami.Units.cornerRadius
+                radius: Kirigami.Units.gridUnit
                 color: Qt.rgba(255, 255, 255, (openSettings.down || openSettings.highlighted) ? 0.3 : 0.2)
             }
 
@@ -142,7 +142,7 @@ Controls.Drawer {
 
             background: Rectangle {
                 color: Qt.rgba(255, 255, 255, (delegate.down || delegate.highlighted) ? 0.4 : 0.2)
-                radius: Kirigami.Units.cornerRadius
+                radius: Kirigami.Units.gridUnit
             }
         }
     }

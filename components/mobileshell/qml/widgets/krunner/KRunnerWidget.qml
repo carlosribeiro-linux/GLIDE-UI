@@ -161,7 +161,7 @@ Item {
                         id: rectBackground
                         anchors.fill: parent
                         color: Kirigami.Theme.backgroundColor
-                        radius: Kirigami.Units.cornerRadius
+                        radius: Kirigami.Units.gridUnit
                     }
                 }
 

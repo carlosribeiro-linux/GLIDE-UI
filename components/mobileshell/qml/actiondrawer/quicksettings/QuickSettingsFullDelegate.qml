@@ -18,7 +18,7 @@ import org.kde.plasma.components 3.0 as PlasmaComponents
 QuickSettingsDelegate {
     id: root
 
-    padding: Kirigami.Units.smallSpacing * 2
+    padding: Kirigami.Units.smallSpacing * 3
     iconItem: icon
 
     // scale animation on press
@@ -33,16 +33,15 @@ QuickSettingsDelegate {
             anchors.right: parent.right
             height: parent.height
 
-            radius: Kirigami.Units.cornerRadius
+            radius: Kirigami.Units.gridUnit
             color: Qt.rgba(0, 0, 0, 0.075)
         }
 
         // background color
         Rectangle {
             anchors.fill: parent
-            radius: Kirigami.Units.cornerRadius
-            border.width: 1
-            border.color: root.enabled ? root.enabledButtonBorderColor : root.disabledButtonBorderColor
+            radius: Kirigami.Units.gridUnit
+            border.width: 0
             color: {
                 if (root.enabled) {
                     return mouseArea.pressed ? root.enabledButtonPressedColor : root.enabledButtonColor

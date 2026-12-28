@@ -25,7 +25,7 @@ Item {
                 anchors.centerIn: parent
                 width: img.width
                 height: img.height
-                radius: Kirigami.Units.cornerRadius
+                radius: Kirigami.Units.gridUnit
             }
         }
     }

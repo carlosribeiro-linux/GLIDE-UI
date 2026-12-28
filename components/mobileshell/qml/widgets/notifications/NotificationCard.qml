@@ -40,7 +40,7 @@ Item {
     onContentItemChanged: {
         contentItem.parent = contentParent;
         contentItem.anchors.fill = contentParent;
-        contentItem.anchors.margins = Kirigami.Units.largeSpacing;
+        contentItem.anchors.margins = Math.round(Kirigami.Units.largeSpacing * 1.5);
         contentParent.children.push(contentItem);
     }
 
@@ -81,7 +81,7 @@ Item {
             let darkerBackgroundColor = Qt.darker(Kirigami.Theme.backgroundColor, 1.3);
             return Qt.rgba(darkerBackgroundColor.r, darkerBackgroundColor.g, darkerBackgroundColor.b, popupNotification ? 0.5 : 0.3)
         }
-        radius: Kirigami.Units.cornerRadius
+        radius: Kirigami.Units.gridUnit
     }
 
 
@@ -107,7 +107,7 @@ Item {
             anchors.fill: parent
             color: popupNotification ? Qt.lighter(Kirigami.Theme.backgroundColor, 1.5) :  Qt.rgba(Kirigami.Theme.backgroundColor.r * 0.95, Kirigami.Theme.backgroundColor.g * 0.95, Kirigami.Theme.backgroundColor.b * 0.95, (root.tapEnabled && mouseArea.pressed) ? 0.95 : 0.85)
             opacity: popupNotification ? 0.85 : 1
-            radius: Kirigami.Units.cornerRadius
+            radius: Kirigami.Units.gridUnit
             layer.enabled: popupNotification ? false : true
             layer.effect: MultiEffect {
                 brightness: 0.075
@@ -140,15 +140,15 @@ Item {
 
                 Rectangle {
                     width: Math.min(progress.visualPosition * (parent.width + root.dragOffset), parent.width)
-                    height: Math.max(Kirigami.Units.cornerRadius * 2, parent.height)
-                    topLeftRadius: Kirigami.Units.cornerRadius
-                    topRightRadius: Kirigami.Units.cornerRadius
+                    height: Math.max(Kirigami.Units.gridUnit * 2, parent.height)
+                    topLeftRadius: Kirigami.Units.gridUnit
+                    topRightRadius: Kirigami.Units.gridUnit
                     color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.highlightColor, Kirigami.Theme.backgroundColor, 0.8)
                 }
                 Rectangle {
-                    width: Math.min(progress.visualPosition * (parent.width + root.dragOffset), parent.width - Kirigami.Units.cornerRadius)
-                    height: Math.max(Kirigami.Units.cornerRadius * 2, parent.height)
-                    topLeftRadius: Kirigami.Units.cornerRadius
+                    width: Math.min(progress.visualPosition * (parent.width + root.dragOffset), parent.width - Kirigami.Units.gridUnit)
+                    height: Math.max(Kirigami.Units.gridUnit * 2, parent.height)
+                    topLeftRadius: Kirigami.Units.gridUnit
                     color: Kirigami.ColorUtils.linearInterpolation (Kirigami.Theme.highlightColor, Kirigami.Theme.backgroundColor, 0.8)
                 }
             }

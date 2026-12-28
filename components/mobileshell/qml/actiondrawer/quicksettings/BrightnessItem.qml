@@ -39,7 +39,7 @@ Item {
         anchors.bottomMargin: -Kirigami.Units.smallSpacing * 2
 
         color: Kirigami.Theme.backgroundColor
-        radius: Kirigami.Units.cornerRadius
+        radius: height / 2
     }
 
     RowLayout {

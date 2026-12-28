@@ -24,7 +24,7 @@ Rectangle {
     readonly property color headerTextColor: Qt.rgba(255, 255, 255, 1)
     readonly property color headerTextInactiveColor: Qt.rgba(255, 255, 255, 0.4)
 
-    radius: Kirigami.Units.largeSpacing
+    radius: height / 2
     color: Qt.rgba(255, 255, 255, 0.2)
 
     // model for shown dots

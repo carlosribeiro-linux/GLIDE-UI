@@ -35,7 +35,7 @@ Item {
             Layout.alignment: Qt.AlignHCenter
 
             background: Rectangle {
-                radius: Kirigami.Units.cornerRadius
+                radius: height / 2
                 color: Qt.rgba(255, 255, 255, (searchField.hovered || searchField.focus) ? 0.2 : 0.1)
 
                 Behavior on color { ColorAnimation {} }

@@ -32,15 +32,15 @@ QuickSettingsDelegate {
             anchors.right: parent.right
             height: parent.height
 
-            radius: Kirigami.Units.cornerRadius
+            radius: height / 2
             color: Qt.rgba(0, 0, 0, 0.075)
         }
 
         // background
         Rectangle {
             anchors.fill: parent
-            radius: Kirigami.Units.cornerRadius
-            border.color: root.enabled ? root.enabledButtonBorderColor : root.disabledButtonBorderColor
+            radius: height / 2
+            border.width: 0
             color: {
                 if (root.enabled) {
                     return mouseArea.pressed ? root.enabledButtonPressedColor : root.enabledButtonColor

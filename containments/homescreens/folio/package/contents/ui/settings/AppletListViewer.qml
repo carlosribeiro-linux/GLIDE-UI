@@ -137,7 +137,7 @@ MouseArea {
                 id: background
                 color: Qt.rgba(255, 255, 255, 0.3)
                 visible: delegate.containsMouse
-                radius: Kirigami.Units.cornerRadius
+                radius: Kirigami.Units.gridUnit
                 anchors.fill: parent
             }
 

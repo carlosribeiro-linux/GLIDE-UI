@@ -23,7 +23,7 @@ Item {
 
     Rectangle {
         id: rect
-        radius: Kirigami.Units.cornerRadius
+        radius: width * 0.28
         color: Qt.rgba(255, 255, 255, 0.3)
         anchors.fill: parent
 

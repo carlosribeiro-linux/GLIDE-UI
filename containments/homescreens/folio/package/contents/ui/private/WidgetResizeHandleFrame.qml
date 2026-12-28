@@ -171,7 +171,7 @@ Item {
         id: resizeOutline
         color: 'transparent'
         border.color: 'white'
-        radius: Kirigami.Units.cornerRadius
+        radius: Kirigami.Units.gridUnit
         border.width: 1
 
         anchors.fill: handleContainer

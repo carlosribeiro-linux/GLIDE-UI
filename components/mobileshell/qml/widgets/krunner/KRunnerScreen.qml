@@ -53,7 +53,7 @@ MouseArea {
             Layout.rightMargin: Kirigami.Units.gridUnit
 
             background: Rectangle {
-                radius: Kirigami.Units.cornerRadius
+                radius: Kirigami.Units.gridUnit
                 color: Qt.rgba(255, 255, 255, (queryField.hovered || queryField.focus) ? 0.2 : 0.1)
 
                 Behavior on color { ColorAnimation {} }
@@ -161,7 +161,7 @@ MouseArea {
 
                     Rectangle {
                         anchors.fill: parent
-                        radius: Kirigami.Units.cornerRadius
+                        radius: Kirigami.Units.gridUnit
                         color: delegate.pressed ? Qt.rgba(255, 255, 255, 0.3) : (delegate.containsMouse ? Qt.rgba(255, 255, 255, 0.1) : "transparent")
                     }
 
