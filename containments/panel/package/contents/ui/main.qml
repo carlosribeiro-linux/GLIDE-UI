@@ -309,6 +309,21 @@ ContainmentItem {
         }
     }
 
+    // z3s: swipes that began on the home screen, just below this panel
+    Connections {
+        target: MobileShell.DrawerPull
+
+        function onStarted(position) {
+            swipeArea.startSwipeWithPoint(position);
+        }
+        function onMoved(deltaY) {
+            swipeArea.updateOffset(deltaY);
+        }
+        function onEnded() {
+            swipeArea.endSwipe();
+        }
+    }
+
     // swipe-down drawer component
     MobileShell.ActionDrawerWindow {
         id: drawer

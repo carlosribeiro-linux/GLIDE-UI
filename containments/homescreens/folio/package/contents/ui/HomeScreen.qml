@@ -104,6 +104,20 @@ Item {
         id: swipeArea
         anchors.fill: parent
 
+        // A swipe down that begins in this upper part of the screen pulls down the quick settings, further
+        // down it opens the search. In the app drawer only the part above the apps counts.
+        readonly property real pullZone: {
+            switch (folio.HomeScreenState.viewState) {
+            case Folio.HomeScreenState.PageView:
+                return height * 0.3;
+            case Folio.HomeScreenState.AppDrawerView:
+                return root.topMargin + Kirigami.Units.gridUnit * 3;
+            default:
+                return 0;
+            }
+        }
+        property bool pullingDrawer: false
+
         interactive: root.interactive &&
             settings.homeScreenInteractive &&
             (appDrawer.flickable.contentY <= 10 || // disable the swipe area when we are swiping in the app drawer, and not in drag-and-drop
@@ -115,12 +129,28 @@ Item {
         onSwipeStarted: (currentPos, startPos) => {
             const deltaX = currentPos.x - startPos.x;
             const deltaY = currentPos.y - startPos.y;
+
+            if (deltaY > Math.abs(deltaX) && startPos.y < pullZone) {
+                pullingDrawer = true;
+                MobileShell.DrawerPull.started(startPos);
+                return;
+            }
             homeScreenState.swipeStarted(deltaX, deltaY);
         }
         onSwipeEnded: {
+            if (pullingDrawer) {
+                pullingDrawer = false;
+                MobileShell.DrawerPull.ended();
+                return;
+            }
             homeScreenState.swipeEnded();
         }
         onSwipeMove: (totalDeltaX, totalDeltaY, deltaX, deltaY) => {
+            if (pullingDrawer) {
+                MobileShell.DrawerPull.moved(deltaY);
+                return;
+            }
+
             // cancel swipe when settings component is opening to prevent conflicts
             if (folio.HomeScreenState.settingsOpenProgress && folio.HomeScreenState.viewState !== Folio.HomeScreenState.SettingsView) {
                 homeScreenState.swipeCancelled();
